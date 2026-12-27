@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHAT.QUTU.AZ</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="qutu-wrap">
+    <div class="qutu-header">
+      <span>CHAT.QUTU.AZ</span>
+      <span class="role-pill" id="role-pill">🕶️ Gizli Admin</span>
+    </div>
+
+    <div class="qutu-subbar">
+      <select id="actor-role" class="qutu-select">
+        <option value="ANON_ADMIN" selected>Rejim: Gizli Admin</option>
+        <option value="Ayan">Ayan</option>
+        <option value="Ayten">Ayten</option>
+        <option value="Cemile">Cemile</option>
+        <option value="Cingiz">Cingiz</option>
+        <option value="Elgun">Elgun</option>
+        <option value="Ramil">Ramil</option>
+        <option value="Kenan">Kenan</option>
+        <option value="Murad">Murad</option>
+      </select>
+      <button type="button" class="qutu-link-btn" id="tab-home">Ana Səhifə</button>
+      <button type="button" class="qutu-link-btn" id="tab-admin">Admin Paneli</button>
+      <button type="button" class="qutu-link-btn" id="tab-stats">Bal Statistikası</button>
+    </div>
+
+    <section id="view-home" class="view active">
+      <div class="qutu-center-line">
+        <span class="qutu-red">⏱️ Hər 1 dəqiqədən bir +50 bal</span> • <strong id="reward-timer">01:00</strong>
+      </div>
+      <div class="qutu-links">
+        <div>🎮 <a href="#" data-open="otaq-umumi">Oyunlar</a> | 🚪 <a href="#" data-open="otaq-qesebe">Otaqlar</a></div>
+        <div>💰 <a href="#" data-open="bal-yukle">AZN Xidməti</a> | <a href="#" data-open="bal-ver">Bal Xidməti</a></div>
+        <div>👥 Onlayn: <strong id="online-total">8</strong> | Kişi: <strong id="male-count">5</strong> | Qadın: <strong id="female-count">3</strong></div>
+      </div>
+      <div class="qutu-gender-tabs">
+        <button type="button" class="gender-btn active" data-g="male">👨 Kişilər</button>
+        <button type="button" class="gender-btn" data-g="female">👩 Qızlar</button>
+      </div>
+      <div id="male-list" class="user-list active"></div>
+      <div id="female-list" class="user-list"></div>
+      <div class="qutu-section-box">
+        <div>📷 <a href="#" data-open="sekil-yarisma">Şəkil Yarışması</a> • <a href="#" data-open="sekil-bax">Şəkillərə Bax / Sil</a></div>
+        <div>🏡 <a href="#" data-open="qesebe-yarisma">Virtual Qəsəbə Yarışması</a> (<span id="town-status">Aktiv</span>)</div>
+        <div>💬 <a href="#" data-open="otaq-umumi">Söhbət Otaqları</a></div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="view">
+      <div class="qutu-section-title">Gizli Admin İdarəetməsi</div>
+      <div class="admin-grid">
+        <button class="q-btn warn" data-open="catdan-sil">Çatdan sil</button>
+        <button class="q-btn orange" data-open="catdan-xaric">Çatdan xaric et</button>
+        <button class="q-btn danger" data-open="ban-et">Ban et</button>
+        <button class="q-btn ghost" data-open="ad-sil">İstifadəçi adını sil</button>
+        <button class="q-btn orange" data-open="xaric-15">15 günlük xaric et</button>
+        <button class="q-btn orange" data-open="xaric-40">40 günlük xaric et</button>
+        <button class="q-btn danger" data-open="xaric-90">90 günlük xaric et</button>
+        <button class="q-btn primary" data-open="bal-ver">Bal vermək</button>
+        <button class="q-btn success" data-open="bal-yukle">Bal yükləmək</button>
+        <button class="q-btn primary" data-open="sekil-icaze">Şəkillərə icazə</button>
+        <button class="q-btn danger" data-open="sekil-bax">Şəkillərə bax / sil</button>
+        <button class="q-btn success" data-open="qesebe-yarisma">Virtual Qəsəbə Yarışması</button>
+      </div>
+    </section>
+
+    <section id="view-stats" class="view">
+      <div class="rich-title">Chatın En varlıları! Nömre 1-ler!</div>
+      <div class="rich-sub">
+        Əgər səndə nikinin 1-ci yerlərdə olmağını istəyirsənsə, hesabına bal yüklə!<br>
+        <a href="#" data-open="bal-yukle" class="rich-link">Azn və Balı necə yükləmək olar?!</a>
+      </div>
+      <div class="rich-divider">----</div>
+      <div id="rich-list" class="rich-list"></div>
+      <div class="rich-footer">
+        <div><a href="#" data-open="otaq-umumi">Chat qaydaları</a></div>
+        <div><a href="#" id="rich-stats-link">Statistika</a></div>
+        <div><a href="#" data-open="otaq-qesebe">Dehliz</a></div>
+        <div class="copy">© Bütün Hüquqlar Qorunur..!</div>
+      </div>
+    </section>
+
+    <div class="qutu-log" id="log">Hazırdır.</div>
+  </div>
+
+  <div class="q-modal" id="modal">
+    <div class="q-modal-box">
+      <div class="q-modal-head">
+        <span id="modal-title">Bölmə</span>
+        <button type="button" id="close-modal">✕</button>
+      </div>
+      <div class="q-modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
